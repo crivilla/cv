@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV · Ingeniera de la Salud · Health Data Science</title>
+<meta name="description" content="Ingeniera de la Salud (Informática Clínica) · Data Scientist en investigación clínica y Real-World Data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E9EDE8;--panel:#FCFDFB;--ink:#15241D;--muted:#5A6B62;--faint:#8B978F;
+    --accent:#0F9D63;--accent-deep:#0B6E47;--tag-bg:#ECF4EE;--tag-br:#D2E6DA;
+    --line:#E2E8E2;--line-strong:#CBD6CD;
+    --display:'Space Grotesk',sans-serif;--body:'IBM Plex Sans',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding:clamp(16px,4vw,56px) 16px}
+  .sheet{max-width:880px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 0 rgba(21,36,29,.04),0 24px 60px -28px rgba(21,36,29,.22);overflow:hidden}
+  .pad{padding:clamp(28px,5vw,64px)}
+
+  /* header */
+  header{position:relative;border-bottom:1px solid var(--line);background:radial-gradient(120% 140% at 100% 0,rgba(15,157,99,.07),transparent 55%)}
+  .lang{display:flex;justify-content:flex-end;gap:4px;margin-bottom:20px;font-family:var(--mono);font-size:12px}
+  .lang a{text-decoration:none;color:var(--faint);padding:3px 10px;border:1px solid transparent;border-radius:999px;transition:color .18s ease,border-color .18s ease}
+  .lang a:hover{color:var(--accent-deep)}
+  .lang a.active{color:var(--accent-deep);border-color:var(--tag-br);background:var(--tag-bg)}
+  .head-row{display:flex;gap:36px;align-items:center;justify-content:space-between}
+  .head-main{flex:1;min-width:0}
+  .avatar{flex:none;width:132px;height:132px;border-radius:50%;position:relative;overflow:hidden;box-shadow:0 0 0 5px #fff,0 0 0 6px var(--tag-br),0 14px 30px -16px rgba(21,36,29,.4)}
+  .avatar .ph{position:absolute;inset:0;display:grid;place-items:center;background:var(--tag-bg);color:var(--accent-deep);font-family:var(--mono);font-size:11px;letter-spacing:.2em}
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .tagline{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-deep);display:flex;align-items:center;gap:9px;margin-bottom:22px}
+  .tagline::before{content:"";width:22px;height:1px;background:var(--accent);display:inline-block}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,6vw,56px);line-height:1.02;letter-spacing:-.02em;margin-bottom:14px}
+  .role{font-family:var(--display);font-weight:500;font-size:clamp(15px,2.3vw,21px);color:var(--accent-deep);margin-bottom:26px}
+  .role b{color:var(--ink);font-weight:500}
+  .contact{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{font-family:var(--mono);font-size:12.5px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--line-strong);border-radius:999px;background:#fff;transition:border-color .18s ease,color .18s ease,transform .18s ease}
+  .chip:hover{border-color:var(--accent);color:var(--accent-deep);transform:translateY(-1px)}
+  .chip svg{width:14px;height:14px;flex:none;color:var(--accent)}
+
+  /* standards strip */
+  .stack{border-bottom:1px solid var(--line);background:#F7FAF7;padding:18px clamp(28px,5vw,64px);display:grid;grid-template-columns:auto 1fr;gap:10px 22px;align-items:center}
+  .stack .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);white-space:nowrap;padding-top:3px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--accent-deep);background:var(--tag-bg);border:1px solid var(--tag-br);border-radius:4px;padding:4px 9px}
+
+  /* sections */
+  section{border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-deep);display:flex;align-items:center;gap:10px;margin-bottom:26px}
+  .eyebrow .n{color:var(--faint)}
+  .lead{font-size:clamp(17px,2.3vw,20px);line-height:1.55;color:var(--ink);max-width:62ch}
+  .lead .hl{color:var(--accent-deep);font-weight:500}
+
+  .caps{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
+  .cap h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:7px;display:flex;align-items:baseline;gap:9px}
+  .cap h3::before{content:attr(data-i);color:var(--accent);font-size:11px}
+  .cap p{font-size:14.5px;color:var(--muted);line-height:1.55}
+
+  .tl{position:relative;padding-left:26px}
+  .tl::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--line-strong)}
+  .job{position:relative;padding-bottom:34px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-26px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--panel);border:2px solid var(--accent)}
+  .when{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.02em;margin-bottom:5px}
+  .job h3{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;margin-bottom:2px}
+  .org{font-size:14px;color:var(--accent-deep);font-weight:500;margin-bottom:9px}
+  .job ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .job li{font-size:14.5px;color:var(--muted);position:relative;padding-left:16px}
+  .job li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:1px;background:var(--accent)}
+
+  .rows{display:flex;flex-direction:column;gap:18px}
+  .row{display:grid;grid-template-columns:120px 1fr;gap:6px 22px;align-items:start}
+  .row .meta{font-family:var(--mono);font-size:11.5px;color:var(--faint);padding-top:2px}
+  .row .body h3{font-family:var(--display);font-weight:500;font-size:16px;margin-bottom:2px}
+  .row .body p{font-size:14px;color:var(--muted)}
+  .row .body .src{font-family:var(--mono);font-size:12px;color:var(--accent-deep)}
+
+  .compact{display:flex;flex-direction:column;gap:13px}
+  .item{display:flex;gap:14px;align-items:baseline}
+  .item .dot{font-family:var(--mono);color:var(--accent);font-size:12px;flex:none;line-height:1.6}
+  .item .txt{font-size:14.5px;color:var(--ink)}
+  .item .txt span{color:var(--muted)}
+  .item .txt em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap}
+
+  footer{padding:22px clamp(28px,5vw,64px);background:#F7FAF7;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;text-transform:uppercase}
+
+  .pdf-btn{position:fixed;right:clamp(16px,4vw,32px);bottom:clamp(16px,4vw,32px);z-index:50;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.02em;color:#fff;background:var(--accent-deep);border:0;border-radius:999px;padding:12px 18px;cursor:pointer;box-shadow:0 10px 26px -10px rgba(11,110,71,.7);transition:transform .18s ease,background .18s ease}
+  .pdf-btn:hover{background:var(--accent);transform:translateY(-2px)}
+  .pdf-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .pdf-btn svg{width:16px;height:16px}
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:640px){
+    .head-row{flex-direction:column-reverse;align-items:flex-start;gap:24px}
+    .caps{grid-template-columns:1fr}
+    .stack{grid-template-columns:1fr;gap:6px}
+    .row{grid-template-columns:1fr;gap:3px}
+    .row .meta{padding-top:0}
+    .item{flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  @media print{
+    body{background:#fff;padding:0;font-size:11pt}
+    .sheet{box-shadow:none;border:0;max-width:none}
+    .lang{display:none}
+    .pdf-btn{display:none}
+    section,header,.stack{break-inside:avoid}
+    .job,.cap,.row{break-inside:avoid}
+    .chip:hover{transform:none}
+    .rv{opacity:1;transform:none}
+    footer{background:#fff}
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header class="pad">
+    <div class="lang">
+      <a href="index-es.html" class="active">ES</a>
+      <a href="index.html">EN</a>
+    </div>
+    <div class="head-row">
+      <div class="head-main">
+        <p class="tagline">Curriculum Vitae</p>
+        <h1>Celia Rivilla</h1>
+        <p class="role"><b>Ingeniera de la Salud</b> · Informática Clínica &amp; Health Data Science</p>
+        <nav class="contact">
+          <a class="chip" href="https://www.linkedin.com/in/celia-rivilla-pinango" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.3 18V10H5.8v8h2.5Zm-1.25-9.1A1.45 1.45 0 1 0 7 6a1.45 1.45 0 0 0 .05 2.9ZM18.2 18v-4.4c0-2.35-1.25-3.45-2.93-3.45a2.53 2.53 0 0 0-2.29 1.26V10h-2.5v8h2.5v-4.2c0-1.1.2-2.17 1.57-2.17 1.34 0 1.35 1.26 1.35 2.24V18h2.8Z"/></svg>LinkedIn
+          </a>
+        </nav>
+      </div>
+      <figure class="avatar">
+        <span class="ph">FOTO</span>
+        <img src="photo.jpg" alt="Celia Rivilla" onerror="this.style.display='none'">
+      </figure>
+    </div>
+  </header>
+
+  <div class="stack">
+    <span class="k">Estándares</span>
+    <div class="tags">
+      <span class="tag">CIE</span><span class="tag">CIAP</span><span class="tag">SNOMED&nbsp;CT</span>
+      <span class="tag">OMOP</span><span class="tag">CMBD</span>
+    </div>
+    <span class="k">Stack</span>
+    <div class="tags">
+      <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">ETL</span>
+      <span class="tag">BI&nbsp;/&nbsp;Dashboards</span><span class="tag">ML</span>
+    </div>
+  </div>
+
+  <section class="pad rv">
+    <p class="eyebrow"><span class="n">01</span> Sobre mí</p>
+    <p class="lead">
+      Graduada en Ingeniería de la Salud (especialidad en <span class="hl">Informática Clínica</span>), enfocada en el desarrollo de software, minería de datos, inteligencia artificial y sistemas de información clínica. Actualmente estudiante
+      del Máster en Ciencia de Datos de Salud (Master’s in Health Data Science, 120&nbsp;ECTS) de la Universidad Rovira i Virgili.
+      Desde 2021 formo parte de un grupo de investigación clínica como Data Manager/Data Scientist habiendo participado en dos proyectos de investigación con financiación competitiva basados en el <span class="hl">uso secundario de datos clínicos </span> (RWD) y financiados por el Instituto de Salud Carlos III (ISCIII). 
+      En el ámbito privado mi trayectoria se ha centrado en la <span class="hl">optimización de procesos y servicios</span> como especialista en Business Intelligence para optimización de procesos y servicios en GE Healthcare implementando procesos ETL, visualización y monitorización de datos para EMEA y posteriormente International GE Healthcare.
+    </p>
+  </section>
+
+  <section class="pad rv">
+    <p class="eyebrow"><span class="n">02</span> Capacidades</p>
+    <div class="caps">
+      <div class="cap"><h3 data-i="·">Investigación clínica y RWD</h3><p>Gestión de datos y reducción de sesgos para el análisis del efecto de la intervención. Conformación de grupos control/intervención y pseudonimización de datos sensibles.</p></div>
+      <div class="cap"><h3 data-i="·">Procesos ETL</h3><p>Desarrollo en SQL y Python: automatización de flujos de carga y validación, integridad y controles de calidad, interoperabilidad de BBDD diversas y de gran tamaño en entorno internacional.</p></div>
+      <div class="cap"><h3 data-i="·">Visualización de datos</h3><p>Diseño y mantenimiento de dashboards y herramientas BI. Indicadores clave de rendimiento (KPI) y optimización de procesos.</p></div>
+      <div class="cap"><h3 data-i="·">Ciencia de datos y análisis estadístico</h3><p>Modelos de regresión y clasificación, algoritmos de emparejamiento (matching) y generación de datos sintéticos.</p></div>
+      <div class="cap"><h3 data-i="·">Documentación y versionado</h3><p>Protocolos de extracción y uso de RWD, y documentación para comités de ética e investigación. Codificación de variables y preparación de solicitudes de extracción de datos institucionales. Control de versiones de software y de procesos.</p></div>
+      <div class="cap"><h3 data-i="·">Contexto médico-tecnológico</h3><p>Investigación clínica, industria tecnológico-sanitaria y organismos de evaluación de tecnologías sanitaria. Terminología del ámbito de la salud y sistemas de información: historias clínicas electrónicas y estándares de codificación e interoperabilidad.</p></div>
+    </div>
+  </section>
+
+  <section class="pad rv">
+    <p class="eyebrow"><span class="n">03</span> Experiencia</p>
+    <div class="tl">
+      <article class="job">
+        <p class="when">MAR 2025 — PRESENTE</p>
+        <h3>Técnico · Evaluación de Tecnologías Sanitarias</h3>
+        <p class="org">UETS-Madrid · Servicio Madrileño de Salud (RedETS, SNS)</p>
+        <ul>
+          <li>RWD en análisis del contexto para informes de evaluación de seguridad y efectividad de tecnologías sanitarias.</li>
+          <li>Apoyo en revisiones sistemáticas y estudio de la calidad de la evidencia.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <p class="when">ENE 2023 — OCT 2024</p>
+        <h3>Especialista BI · Data Engineer</h3>
+        <p class="org">GE Healthcare — EMEA e International · Operaciones de Servicio</p>
+        <ul>
+          <li>Desarrollo de software para procesos ETL y creación/mantenimiento de dashboards de optimización de procesos.</li>
+          <li>Proyectos de migración entre servidores.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <p class="when">ABR 2021 — JUN 2024</p>
+        <h3>Consultora en Ciencia de Datos · Investigación biosanitaria</h3>
+        <p class="org">Autónoma</p>
+        <ul>
+          <li>Metodología basada en datos de historias clínicas electrónicas e información demográfica.</li>
+          <li>Algoritmos de emparejamiento para reducción de sesgos y análisis del efecto de la intervención.</li>
+          <li>Gestión, solicitud, procesamiento, evaluación de calidad y documentación de datos.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="pad rv">
+    <p class="eyebrow"><span class="n">04</span> Formación complementaria</p>
+    <div class="compact">
+      <div class="item"><span class="dot">▸</span><p class="txt">Human Research – Data or Specimens Only <span>· CITI Program (MIT Affiliates)</span> <em>ID 65607800</em></p></div>
+      <div class="item"><span class="dot">▸</span><p class="txt">Use of Propensity Scores in Observational Studies of Treatment Effects <span>· ISPOR</span></p></div>
+      <div class="item"><span class="dot">▸</span><p class="txt">A Crash Course in Causality: Inferring Causal Effects from Observational Data <span>· University of Pennsylvania</span></p></div>
+      <div class="item"><span class="dot">▸</span><p class="txt">Iniciación al sistema GRADE <span>· UETS-Madrid</span></p></div>
+      <div class="item"><span class="dot">▸</span><p class="txt">Reutilización de datos de vida real en investigación de servicios y políticas sanitarias <span>Escuela de Salud Pública de Menorca e Instituto Aragonés de Ciencias de la Salud.</span> <em> Ediciones 2022 y 2023</em></p></div>
+    </div>
+  </section>
+
+  <section class="pad rv">
+    <p class="eyebrow"><span class="n">05</span> Congresos &amp; jornadas</p>
+    <div class="compact">
+      <div class="item"><span class="dot">▸</span><p class="txt">16th International SWAT4HCLS Conference — Semantic Web Applications &amp; Tools for HealthCare and Life Sciences <em>FEB 2025</em></p></div>
+      <div class="item"><span class="dot">▸</span><p class="txt">IV Jornadas de Investigación Sanitaria de la Comunidad de Madrid <span>· Hospital Universitario Ramón y Cajal</span> <em>NOV 2024</em></p></div>
+      <div class="item"><span class="dot">▸</span><p class="txt">XLII Reunión Anual de la Sociedad Española de Epidemiología (SEE) <span>· Cádiz</span> <em>SEP 2024</em></p></div>
+      <div class="item"><span class="dot">▸</span><p class="txt">Health Technology Assessment international (HTAi) 2022 Annual Meeting <span>· Utrecht</span> <em>JUN 2022</em></p></div>
+      <div class="item"><span class="dot">▸</span><p class="txt">17ª Jornada de Investigación Traslacional y Medicina de Precisión <span>· Fundación Jiménez Díaz · Instituto Roche</span> <em>FEB 2022</em></p></div>
+    </div>
+  </section>
+
+  <section class="pad rv">
+    <p class="eyebrow"><span class="n">06</span> Publicaciones &amp; comunicaciones</p>
+    <div class="rows">
+      <div class="row">
+        <div class="meta">2025 HELIYON</div>
+        <div class="body"><h3>Community-based model for management and follow-up by non-physician healthcare workers to improve awareness, treatment, and control of hypertension: The COTRACO study protocol</h3><p class="src">Lora Mantilla, A.J. et al. · Heliyon, Vol. 11, Issue 2, e41726</p></div>
+      </div>
+      <div class="row">
+        <div class="meta">2024 SEE</div>
+        <div class="body"><h3>A la búsqueda del grupo control en Historia Clínica Informatizada</h3><p class="src">C. Rivilla, M. Fragoso, F. R. Salvanés, G. Mora, P. Loeches, B. Novella · XLII Reunión Anual SEE</p></div>
+      </div>
+      <div class="row">
+        <div class="meta">2021 SAIB</div>
+        <div class="body"><h3>La inteligencia artificial y la ética</h3><p class="src">Rev. «Bioética y Ciencias de la Salud» · Congreso Int. «Persona y bioética: desafíos del siglo XXI»</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad rv">
+    <p class="eyebrow"><span class="n">07</span> Experiencia docente</p>
+    <div class="rows">
+      <div class="row">
+        <div class="meta">MÓDULO</div>
+        <div class="body"><h3>Escuela Internacional de Verano «Bioética de la investigación y los desafíos de la inteligencia artificial»</h3><p>Universidad de Panamá (online) · Módulo: Bioética y los retos de la IA</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>CV · Health Data Science</span>
+    <span>Actualizado 2026</span>
+  </footer>
+</main>
+
+<button class="pdf-btn" onclick="window.print()" aria-label="Descargar PDF">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M5 21h14"/></svg>
+  Descargar PDF
+</button>
+
+<script>
+  (function(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = document.querySelectorAll('.rv');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
+</body>
+</html>
